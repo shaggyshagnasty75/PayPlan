@@ -1,0 +1,6 @@
+{
+  "name": "PayPlan",
+  "description": "Interactive calendar budget planner with recurring paydays, bill checklists, daily todos, shopping lists, quick notes, reminders, and cloud backup.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,209 @@
+{
+  "entities": {
+    "PaydayRule": {
+      "title": "PaydayRule",
+      "description": "Recurring or one-time payday schedule rule (e.g. every 3rd Wednesday or every 30th monthly) owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning Firebase user."
+        },
+        "label": {
+          "type": "string",
+          "description": "Display label for the payday (1-60 characters)."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Expected paycheck amount in cents (0 to 10,000,000,000)."
+        },
+        "scheduleType": {
+          "type": "string",
+          "enum": ["NTH_WEEKDAY", "DAY_OF_MONTH", "BIWEEKLY", "ONE_TIME"],
+          "description": "Recurrence pattern for the payday."
+        },
+        "dayOfMonth": {
+          "type": "integer",
+          "description": "Day of month (1-31) for DAY_OF_MONTH schedule."
+        },
+        "nthOrdinal": {
+          "type": "integer",
+          "description": "Ordinal occurrence in month (1=1st..4=4th, 5=Last) for NTH_WEEKDAY schedule."
+        },
+        "dayOfWeek": {
+          "type": "integer",
+          "description": "ISO day of week (1=Monday..7=Sunday) for NTH_WEEKDAY schedule."
+        },
+        "anchorDate": {
+          "type": "string",
+          "description": "YYYY-MM-DD anchor or exact date for BIWEEKLY or ONE_TIME schedule."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this payday rule is currently active on the calendar."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "label",
+        "amountCents",
+        "scheduleType",
+        "dayOfMonth",
+        "nthOrdinal",
+        "dayOfWeek",
+        "anchorDate",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CalendarItem": {
+      "title": "CalendarItem",
+      "description": "Interactive calendar day entry representing a red bill checklist item, todo, shopping item, reminder, or quick note.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning Firebase user."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar day key in YYYY-MM-DD format."
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["BILL", "TODO", "SHOPPING", "REMINDER", "NOTE", "INCOME", "EXPENSE"],
+          "description": "Category of the calendar entry."
+        },
+        "title": {
+          "type": "string",
+          "description": "Entry title or checklist text (1-120 characters)."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Bill amount in cents (0 to 10,000,000,000)."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Checklist completion or bill-paid state."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional note body or extra details (0-500 characters)."
+        },
+        "reminderEnabled": {
+          "type": "boolean",
+          "description": "Whether a local reminder notification is enabled for this item."
+        },
+        "reminderTime": {
+          "type": "string",
+          "description": "Optional HH:mm 24-hour reminder time or empty string."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "itemType",
+        "title",
+        "amountCents",
+        "completed",
+        "notes",
+        "reminderEnabled",
+        "reminderTime",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PaydayBillTemplate": {
+      "title": "PaydayBillTemplate",
+      "description": "Recurring fixed-income bill linked to a PaydayRule that appears as a checkable red bill on every matching payday date.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the owning Firebase user."
+        },
+        "paydayRuleId": {
+          "type": "string",
+          "description": "ID of the parent PaydayRule."
+        },
+        "title": {
+          "type": "string",
+          "description": "Bill name (1-120 characters)."
+        },
+        "amountCents": {
+          "type": "integer",
+          "description": "Bill cost in cents (0 to 10,000,000,000)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional payment notes (0-500 characters)."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether this recurring payday bill is active."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp updated via FieldValue.serverTimestamp() on mutation."
+        }
+      },
+      "required": [
+        "userId",
+        "paydayRuleId",
+        "title",
+        "amountCents",
+        "notes",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/paydayRules/{ruleId}": {
+      "schema": {
+        "$ref": "#/entities/PaydayRule"
+      },
+      "description": "User-owned recurring and one-time payday rules."
+    },
+    "/users/{userId}/paydayBills/{billId}": {
+      "schema": {
+        "$ref": "#/entities/PaydayBillTemplate"
+      },
+      "description": "User-owned fixed bills linked to recurring payday rules."
+    },
+    "/users/{userId}/calendarItems/{itemId}": {
+      "schema": {
+        "$ref": "#/entities/CalendarItem"
+      },
+      "description": "User-owned daily calendar items: red bills, todos, shopping lists, reminders, and quick notes."
+    }
+  }
+}

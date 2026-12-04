@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">PayPlan</string>
+    <string name="saved_locally">Saved Locally</string>
+    <string name="paydays_button">Paydays</string>
+    <string name="today_button">Today</string>
+    <string name="add_payday">Add Payday Rule</string>
+    <string name="payday_rules_title">Recurring Paydays</string>
+    <string name="no_paydays_yet">No payday rules yet. Add rules like every 3rd Wednesday or every 30th monthly.</string>
+    <string name="add_money_action">+ Add $</string>
+    <string name="spend_money_action">- Spend $</string>
+    <string name="reminder_channel_name">PayPlan Reminders</string>
+    <string name="reminder_channel_desc">Alerts for scheduled bills, reminders, and payday checklists</string>
+    <string name="widget_description">Interactive dark-mode monthly calendar with paydays, bills, shopping, notes, and floating day popup</string>
+</resources>
